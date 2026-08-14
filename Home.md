@@ -37,7 +37,7 @@ React + TypeScript → Fetch API → FastAPI (async) → PostgreSQL
 
 ## Stack
 
-**Frontend** React 19 · TypeScript · Vite · TanStack Query · React Router · Vitest · Playwright · Sentry
+**Frontend** React 19 · TypeScript · Vite · vanilla-extract · TanStack Query · React Router · Vitest · Playwright · Sentry
 **Backend** FastAPI (async) · SQLAlchemy 2.0 · PostgreSQL 16 (JSONB + GIN) · Alembic · Argon2id · Redis · slowapi
 **Infra** Docker Compose · nginx · GHCR · GitHub Actions CI/CD · Cloudflare + Caddy · SOPS + age
 
