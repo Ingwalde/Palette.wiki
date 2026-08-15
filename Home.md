@@ -39,7 +39,7 @@ React + TypeScript → Fetch API → FastAPI (async) → PostgreSQL
 
 **Frontend** React 19 · TypeScript · Vite · vanilla-extract · TanStack Query · React Router (code-split) · self-hosted fonts · Vitest · Playwright · Lighthouse CI · Sentry
 **Backend** FastAPI (async) · SQLAlchemy 2.0 · PostgreSQL 16 (JSONB + GIN) · Alembic · Argon2id · Redis · slowapi
-**Infra** Docker Compose · nginx · GHCR · GitHub Actions CI/CD · Cloudflare + Caddy · SOPS + age
+**Infra** Docker Compose · nginx · GHCR · GitHub Actions CI/CD · CodeQL · Dependabot · Cloudflare + Caddy · SOPS + age
 
 > This wiki mirrors the in-repo [`docs/`](https://github.com/Ingwalde/Palette/tree/main/docs).
 > The repo docs are the source of truth; edits should land there first.
