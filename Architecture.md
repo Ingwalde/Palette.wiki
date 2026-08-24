@@ -1,8 +1,8 @@
 # Architecture
 
 Diagrams render natively on GitHub. Source of truth for the data model is
-[`backend/app/models.py`](https://github.com/Ingwalde/Palette/blob/main/backend/app/models.py); for the request path,
-[`docker-compose.yml`](https://github.com/Ingwalde/Palette/blob/main/docker-compose.yml) and the production Caddy config.
+[`backend/app/models.py`](../backend/app/models.py); for the request path,
+[`docker-compose.yml`](../docker-compose.yml) and the production Caddy config.
 
 ## Data model (ER)
 
@@ -78,7 +78,7 @@ flowchart LR
     U["Browser"] -->|HTTPS| CF["Cloudflare"]
     CF --> CA["Caddy (reverse proxy, TLS)"]
     CA -->|"/*"| FE["nginx — static frontend + CSP/security headers"]
-    CA -->|"/api/*"| BE["FastAPI backend (async)"]
+    CA -->|"/api/*"| BE["FastAPI backend (async) — own security headers"]
     BE --> DB[("PostgreSQL")]
     BE --> RD[("Redis — rate limiting")]
     BE -. "errors (if DSN set)" .-> SN["Sentry"]
@@ -93,14 +93,14 @@ refresh that rotates the single-use refresh token.
 
 Access tokens are stateless JWTs, so they cannot be looked up and deleted. Instead they carry
 the user's `token_version` as a claim, compared against the row on every request — bumping it
-retires every token already issued, immediately. See [Authentication](Authentication).
+retires every token already issued, immediately. See [`auth.md`](auth.md).
 
 ```mermaid
 sequenceDiagram
     participant C as Browser
     participant A as FastAPI /auth
     C->>A: POST /login (username or email + password)
-    A->>A: Argon2id verify (timing-safe)
+    A->>A: Argon2id verify (threadpool; dummy hash when no such user)
     A-->>C: Set-Cookie access + refresh (httpOnly, Secure) + csrf (readable)
     Note over C: mutating request
     C->>A: POST /palettes + X-CSRF-Token header

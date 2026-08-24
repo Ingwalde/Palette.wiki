@@ -21,8 +21,8 @@ is why `database.py` builds a separate synchronous URL for the migration step.
 
 ## Tables
 
-Source of truth is [`backend/app/models.py`](https://github.com/Ingwalde/Palette/blob/main/backend/app/models.py); the ER diagram is in
-[Architecture](Architecture).
+Source of truth is [`backend/app/models.py`](../backend/app/models.py); the ER diagram is in
+[`architecture.md`](architecture.md).
 
 ### palettes
 

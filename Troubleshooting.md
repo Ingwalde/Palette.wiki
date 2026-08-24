@@ -123,7 +123,7 @@ the phone origin is in `CORS_ORIGINS`, and the PC firewall allows inbound 5500/8
 
 Expected once, on the release that introduced revocable access tokens. Tokens carry a
 `token_version` claim now, and one minted before the claim existed has none — so it is treated
-as stale and rejected. Signing in again is the whole fix. See [Authentication](Authentication).
+as stale and rejected. Signing in again is the whole fix. See [`auth.md`](auth.md).
 
 ---
 
