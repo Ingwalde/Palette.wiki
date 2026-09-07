@@ -1,8 +1,10 @@
 # Palette Wiki
 
-Full-stack colour palette app — browse, search, save and export palettes. Solo portfolio project
-built to a production bar: httpOnly-cookie auth with CSRF, an async FastAPI backend on PostgreSQL,
-Redis-backed rate limiting, encrypted secrets, and continuous delivery to a live server.
+Full-stack colour palette app and a small **community** (v5.0): accounts own palettes, a public
+feed shows what people publish, and you can fork anyone's palette or import colours from an image,
+a Figma file or a Pinterest board. Solo portfolio project built to a production bar: httpOnly-cookie
+auth with CSRF, an async FastAPI backend on PostgreSQL, Redis-backed rate limiting, OAuth import
+tokens encrypted at rest, a dark theme, encrypted secrets, and continuous delivery to a live server.
 
 **Live demo: [palettes-app.com](https://palettes-app.com)** · [Changelog](https://github.com/Ingwalde/Palette/blob/main/CHANGELOG.md) · [Roadmap](https://github.com/Ingwalde/Palette/blob/main/ROADMAP.md)
 
@@ -10,7 +12,9 @@ Redis-backed rate limiting, encrypted secrets, and continuous delivery to a live
 React + TypeScript → Fetch API → FastAPI (async) → PostgreSQL
 ```
 
-| Home — browse & filter | Admin — colour-row editor | Export — PNG preview |
+![Palette page — swatch grid, colour-vision simulation, fork/report, contrast matrix](https://raw.githubusercontent.com/Ingwalde/Palette/main/docs/assets/palette.png)
+
+| Home — the community feed | Admin — colour-row editor | Export — PNG preview |
 |---|---|---|
 | ![Home](https://raw.githubusercontent.com/Ingwalde/Palette/main/docs/assets/home.png) | ![Admin](https://raw.githubusercontent.com/Ingwalde/Palette/main/docs/assets/admin.png) | ![Export](https://raw.githubusercontent.com/Ingwalde/Palette/main/docs/assets/export.png) |
 
